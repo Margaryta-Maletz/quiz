@@ -173,6 +173,21 @@ export function useHostGame(): HostGameApi {
         }
         break;
       }
+      case 'active_question_state': {
+        updateActive({ questionFile: lastMessage.questionFile, questionId: lastMessage.questionId });
+        loadFile(lastMessage.questionFile);
+        const key = questionKey(lastMessage.questionFile, lastMessage.questionId);
+        setQuestionStats(prev => ({
+          ...prev,
+          [key]: {
+            status: 'active',
+            answeredCount: lastMessage.answeredCount,
+            totalStudents: lastMessage.totalStudents,
+            correctCount: 0,
+          },
+        }));
+        break;
+      }
       case 'question_error': {
         setQuestionError(`${lastMessage.reason}: ${lastMessage.questionFile} / ${lastMessage.questionId}`);
         if (lastMessage.action === 'start') {

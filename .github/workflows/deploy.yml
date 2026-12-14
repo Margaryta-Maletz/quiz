@@ -20,8 +20,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: 'npm'
 
-      - run: rm -f package-lock.json && npm install
+      - run: npm ci
 
       - run: npm run build
         working-directory: client

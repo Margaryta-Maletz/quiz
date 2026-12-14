@@ -81,7 +81,7 @@ function endQuestionAndBroadcast(hostWsOrNull: WebSocket | null, ctx: HandlerCtx
     correctAnswer,
   });
   const scores = session.scoreboard();
-  broadcastRole(connections, ['student', 'present'], { type: 'leaderboard', scores });
+  broadcastRole(connections, ['student'], { type: 'leaderboard', scores });
   if (hostWsOrNull) send(hostWsOrNull, { type: 'scoreboard_update', scores });
 }
 
@@ -150,6 +150,16 @@ function onHostAuth(
   const scores = ctx.session.scoreboard();
   if (scores.length > 0) {
     send(ws, { type: 'scoreboard_update', scores });
+  }
+  if (ctx.session.activeQuestion) {
+    const { id: questionId, questionFile } = ctx.session.activeQuestion;
+    send(ws, {
+      type: 'active_question_state',
+      questionFile,
+      questionId,
+      answeredCount: ctx.session.answerCount(),
+      totalStudents: ctx.session.students.size,
+    });
   }
 }
 
@@ -262,7 +272,7 @@ function onOverrideScore(
   if (!record) return;
   record.points += msg.correct ? 1 : -1;
   const scores = session.scoreboard();
-  broadcastRole(connections, ['student', 'present'], { type: 'leaderboard', scores });
+  broadcastRole(connections, ['student'], { type: 'leaderboard', scores });
   send(ws, { type: 'scoreboard_update', scores });
 }
 

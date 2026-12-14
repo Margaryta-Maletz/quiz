@@ -28,7 +28,8 @@ export default function PresentPage() {
   const isActive = phase === 'active' && questionSrc !== '';
   const isEnded  = phase === 'ended';
 
-  const counterText = pAnswered + String(answerCount) + pSeparator + String(totalCount);
+  const counterText  = pAnswered + String(answerCount) + pSeparator + String(totalCount);
+  const correctSet   = new Set(correctAnswer.split(', ').filter(Boolean));
 
   return (
     <>
@@ -60,7 +61,7 @@ export default function PresentPage() {
           {g.options.length > 0 ? (
             <div className="present-options">
               {g.options.map((opt, i) => (
-                <div key={opt} className={opt === correctAnswer ? 'present-option present-option-correct' : 'present-option'}>
+                <div key={opt} className={correctSet.has(opt) ? 'present-option present-option-correct' : 'present-option'}>
                   <span className="present-option-label">{String.fromCodePoint(65 + i)}</span>
                   <code>{opt}</code>
                 </div>

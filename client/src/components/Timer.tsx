@@ -16,17 +16,19 @@ function barColor(fraction: number): string {
 }
 
 export default function Timer({ startedAt, timeoutSec }: Props) {
-  if (timeoutSec === 0) return null;
   const [remaining, setRemaining] = useState(() => calcRemaining(startedAt, timeoutSec));
 
   useEffect(() => {
+    if (timeoutSec === 0) return;
     const id = setInterval(() => {
       setRemaining(calcRemaining(startedAt, timeoutSec));
     }, 500);
     return () => clearInterval(id);
   }, [startedAt, timeoutSec]);
 
-  const fraction  = timeoutSec > 0 ? remaining / timeoutSec : 0;
+  if (timeoutSec === 0) return null;
+
+  const fraction  = remaining / timeoutSec;
   const barStyle  = {
     width: String(Math.round(fraction * 100)) + '%',
     backgroundColor: barColor(fraction),

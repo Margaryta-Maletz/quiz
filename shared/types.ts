@@ -207,6 +207,14 @@ export interface QuestionErrorMsg {
   reason: string;
 }
 
+export interface ActiveQuestionStateMsg {
+  type: 'active_question_state';
+  questionFile: string;
+  questionId: string;
+  answeredCount: number;
+  totalStudents: number;
+}
+
 export type ServerToHostMsg =
   | AuthSuccessMsg
   | AuthFailedMsg
@@ -215,7 +223,8 @@ export type ServerToHostMsg =
   | RoundResultsMsg
   | ScoreboardUpdateMsg
   | ChatFromStudentMsg
-  | QuestionErrorMsg;
+  | QuestionErrorMsg
+  | ActiveQuestionStateMsg;
 
 // ── Server → Present ──────────────────────────────────────────────────────────
 
