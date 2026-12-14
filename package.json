@@ -7,6 +7,8 @@
     "shared"
   ],
   "scripts": {
+    "build": "npm run build --workspace=server",
+    "start": "npm start --workspace=server",
     "dev:server": "cd server && npx tsx watch --env-file=.env src/index.ts",
     "dev:client": "cd client && npm run dev",
     "md-to-json": "npx tsx scripts/md-to-json.ts",
