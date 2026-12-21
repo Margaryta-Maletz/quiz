@@ -1,6 +1,15 @@
 name: Deploy Server to Railway
 
 on:
+  push:
+    branches: [une]
+    paths:
+      - 'server/**'
+      - 'shared/**'
+      - 'questions/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'nixpacks.toml'
   workflow_dispatch:
 
 jobs:
@@ -8,17 +17,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: 'npm'
 
-      - run: npm ci
+      - name: Install dependencies
+        run: npm ci
 
-      - run: npm run build
+      - name: Validate TypeScript build
+        run: npm run build --workspace=server
 
-      - run: npx @railway/cli@latest up --service ${{ secrets.RAILWAY_SERVICE_ID }} --detach
+      - name: Deploy to Railway
+        run: npx @railway/cli@latest up --service ${{ secrets.RAILWAY_SERVICE_ID }} --detach
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
